@@ -1,4 +1,9 @@
-﻿import Link from "next/link";
+import Link from "next/link";
+
+async function CurrentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
 
 export default function Footer() {
   return (
@@ -37,7 +42,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-slate-800/80 py-6 text-center text-xs text-slate-500">
-        &copy; {new Date().getFullYear()} CONNECT Student Network. All rights reserved.
+        &copy; <CurrentYear /> CONNECT Student Network. All rights reserved.
       </div>
     </footer>
   );
